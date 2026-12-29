@@ -1,0 +1,33 @@
+<section>
+<h2>Combinações do armário</h2>
+{% if ideas.missing %}
+<p>Para ver sugestões, cadastre pelo menos uma peça de cada grupo que falta.</p>
+{% for label in ideas.missing %}
+<a class="line" href="/closet/new/">＋ {{ label|capfirst }} · {% if label == 'parte de cima' %}Polos ou Camisas{% elif label == 'parte de baixo' %}Calças ou Bermudas{% else %}Tênis ou Sapatos{% endif %}</a>
+{% endfor %}
+{% else %}
+<p>Total de combinações por categoria · {{ ideas.pagination.paginator.count }}</p>
+<div class="ideas">
+{% for parts in ideas.options %}
+<article>
+<div class="trio">
+{% for part in parts %}
+<a href="/closet/{{ part.pk }}/"><img loading="lazy" src="/photo/{{ part.pk }}/" alt="{{ part.name }}">
+<b>{{ part.name }}</b><br>{{ part.brand }} · {{ part.color }}</a>
+{% endfor %}
+</div>
+<form action="/looks/new/" method="post">{% csrf_token %}
+{% for part in parts %}<input type="hidden" name="items" value="{{ part.pk }}">{% endfor %}
+<label>Nome do look<input name="name" maxlength="100" required value="{{ parts.0.name|truncatechars:30 }} + {{ parts.1.name|truncatechars:30 }} + {{ parts.2.name|truncatechars:30 }}"></label>
+<button>Salvar look</button>
+</form>
+</article>
+{% endfor %}
+</div>
+{% if ideas.pagination.has_other_pages %}
+<div class="row">{% if ideas.pagination.has_previous %}<a href="?p={{ ideas.pagination.previous_page_number }}">← Anteriores</a>{% endif %}
+Página {{ ideas.pagination.number }} de {{ ideas.pagination.paginator.num_pages }}
+{% if ideas.pagination.has_next %}<a href="?p={{ ideas.pagination.next_page_number }}">Próximas →</a>{% endif %}</div>
+{% endif %}
+{% endif %}
+</section>

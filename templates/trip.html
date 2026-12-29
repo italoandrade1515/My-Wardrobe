@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}<small>TRAVEL STUDIO</small><h1>{{ t }}</h1>
+<a href="/trips/{{ t.pk }}/">{{ t.start|date:'d/m/Y' }} – {{ t.end|date:'d/m/Y' }} · Editar viagem</a>
+<p>{{ t.notes|linebreaksbr }}</p>
+<h2>Agenda de looks</h2>
+{% for e in t.event_set.all %}<form class="line" method="post" action="/cancel/{{ e.pk }}/">{% csrf_token %}{{ e.day|date:'d/m' }} · {{ e.occasion }} · <a href="/looks/{{ e.look_id }}/">{{ e.look }}</a> <button class="link">Remover</button></form>{% endfor %}
+<form method="post" class="row">{% csrf_token %}{{ form.as_p }}<button>Agendar</button></form>
+<a href="/looks/new/">＋ Criar look</a>
+<h2>Minha mala</h2>
+{% for item in bag %}<form class="line" method="post" action="/pack/{{ t.pk }}/{{ item.pk }}/">{% csrf_token %}<label><input type="checkbox" name="packed" {% if item.pk in packed %}checked{% endif %}> {{ item }}</label><button class="link">Atualizar</button></form>{% empty %}Agende um look para gerar sua mala.{% endfor %}
+{% endblock %}

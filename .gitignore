@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.sqlite3*
+.env*
+!.env.example
+.private/
+.ruff_cache/
+assets/
+*.jpg
+*.heic
+*.png
+*.zip
+.venv2/
+.runtime/
+.vercel/
+.mypy_cache/

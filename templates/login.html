@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}<section class="login">
+<div class="cover"><small>ATELIER &nbsp; / &nbsp; Nº 01</small>
+<svg viewBox="0 0 400 360" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+<path d="M174 53a26 26 0 1 1 39 22q-13 6-13 25M200 100L39 187Q16 201 44 204H356Q384 201 361 187Z"/>
+<path fill="#312e28" d="M145 108L64 140 18 324 85 339 108 235 100 356H300L292 235 315 339 382 324 336 140 255 108 238 84H162Z"/>
+<path d="M162 84L200 266 238 84M145 108L122 150 152 156 130 169 200 266V356M255 108L278 150 248 156 270 169 200 266M64 140Q94 162 108 235M336 140Q306 162 292 235M245 211L282 204M115 290L167 299M285 290L233 299"/>
+<circle cx="215" cy="282" r="4"/><circle cx="215" cy="322" r="4"/></svg>
+<i>O seu acervo pessoal.</i></div>
+<form method="post">{% csrf_token %}<small>ACESSO PRIVADO</small><h1>{% if first %}Criar acesso{% else %}Entrar{% endif %}</h1>{{ form.as_p }}<button>{% if first %}Criar conta{% else %}Entrar no Atelier{% endif %} →</button></form></section>{% endblock %}

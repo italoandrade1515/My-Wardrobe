@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}<section class="sheet">
+<a href="/{{ page }}/">← Voltar</a><h1>{{ title }}</h1>
+{% if obj.photo %}<img class="preview" src="/photo/{{ obj.pk }}/" alt="{{ obj }}">{% endif %}
+<datalist id="categories"><option>Camisas</option><option>Polos</option><option>Camisetas</option><option>Calças</option><option>Bermudas</option><option>Suéteres</option><option>Jaquetas e casacos</option><option>Calçados</option><option>Acessórios</option><option>Esportivo</option></datalist>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+{{ form.non_field_errors }}
+{% for field in form %}<p>{{ field.label_tag }}{{ field.errors }}</p>
+{% if field.name == 'items' %}<div class="grid">{% for choice in field %}<label>{{ choice.tag }}<img src="/photo/{{ choice.data.value }}/" alt="">{{ choice.choice_label }}</label>{% empty %}<a href="/closet/new/">Cadastre uma peça primeiro →</a>{% endfor %}</div>
+{% else %}{{ field }}{% endif %}{% endfor %}
+<p><button>{% if buy %}Adicionar ao armário{% else %}Salvar{% endif %}</button></p></form>
+{% if obj.pk and not buy and page == 'closet' or obj.pk and page == 'wish' %}
+<form action="/remove/{{ obj.pk }}/" method="post" data-confirm>{% csrf_token %}<button class="link">Excluir item e apagar foto</button></form>{% endif %}
+</section>{% endblock %}

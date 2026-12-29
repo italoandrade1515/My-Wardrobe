@@ -1,0 +1,10 @@
+.env*
+.private
+.venv*
+.runtime
+assets
+*.sqlite3*
+*.zip
+__pycache__
+.mypy_cache
+.ruff_cache

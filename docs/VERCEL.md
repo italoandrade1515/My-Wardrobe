@@ -1,0 +1,10 @@
+# Atelier na Vercel
+
+Uso pessoal. Confira os limites atuais de Vercel Hobby e Neon Free antes de confirmar. Não habilite serviços pagos. A página de entrada será visível pela internet. O conteúdo e as fotos exigem login.
+
+1. Importe o repositório privado na Vercel, com a raiz padrão e Python 3.12. Em Storage, conecte um **Neon Postgres** gratuito exclusivo deste projeto ao ambiente Production. Se necessário, crie primeiro o projeto e faça Redeploy após conectar o banco. Também é possível copiar a conexão pooled de um novo banco Neon diretamente para DATABASE_URL no painel da Vercel.
+2. Em Settings → Environment Variables, confira DATABASE_URL e defina DJANGO_SECRET_KEY (64 caracteres aleatórios) e ATELIER_PASSWORD (senha exclusiva de pelo menos 14 caracteres). Use o gerenciador de senhas. Marque como sensíveis e limite a Production. Não cole os valores em chat ou código. Mantenha as variáveis de sistema da Vercel habilitadas. Se o domínio principal for personalizado, informe também ATELIER_HOST sem protocolo nem barra.
+3. Faça Deploy ou Redeploy de main. Use o domínio de produção exibido em Domains. A primeira inicialização cria as tabelas e o usuário atelier. A senha inicial só é usada se o banco estiver vazio. Não basta trocar a variável para redefinir a senha de uma conta existente. Previews estão desativadas na aplicação.
+4. Confira o login e envie uma foto de teste. Saia e entre no iPhone no mesmo domínio. Verifique se a peça permanece. Em caso de erro, confira Functions Logs sem compartilhar segredos.
+
+A aplicação usa PostgreSQL com SSL para fotos JPEG otimizadas e dados. As fotos consomem a cota de armazenamento. O navegador tenta reduzir arquivos acima de 4 MB. Alguns navegadores não decodificam HEIC, prefira JPEG nesses casos. Limites de tráfego e suspensão por inatividade dependem do provedor. Faça backups privados pelo provedor antes de mudanças. O JSON da aplicação não contém fotos. backup.py é exclusivo para SQLite local. A implantação inicial não migra o acervo local. Antes de futuras alterações de esquema aplique as migrações ao PostgreSQL.

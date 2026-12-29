@@ -1,0 +1,23 @@
+[project]
+name = "atelier"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "django>=5.2,<5.3",
+    "pillow",
+    "pillow-heif",
+    "whitenoise",
+    "waitress",
+    "psycopg[binary]>=3.2,<4",
+    "dj-database-url>=3,<4",
+]
+[dependency-groups]
+dev = [
+    "ruff",
+    "playwright",
+    "pip-audit",
+    "mypy>=2.5.0",
+]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","B"]

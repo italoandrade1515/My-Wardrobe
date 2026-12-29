@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if page == 'home' %}
+<section class="hero"><small>VISÃO GERAL &nbsp; / &nbsp; {% now 'd.m.Y' %}</small><h1>Meu acervo</h1>
+<p>{{ items.count }} peça{{ items.count|pluralize }} · {{ looks.count }} look{{ looks.count|pluralize }} · {{ trips.count }} viagem{{ trips.count|pluralize }}</p>
+<a class="btn" href="/closet/new/">＋ Fotografar peça</a></section>
+<h2>Últimas peças</h2>
+{% elif page == 'closet' %}
+<h1>Meu armário</h1><a class="btn" href="/closet/new/">＋ Nova peça</a> <a class="btn" href="/looks/">Combinar peças →</a>
+<form class="row"><input name="q" aria-label="Buscar" placeholder="Nome ou marca" value="{{ q }}"><input name="category" aria-label="Categoria" placeholder="Categoria" value="{{ request.GET.category }}"><input name="color" aria-label="Cor" placeholder="Cor" value="{{ request.GET.color }}"><button>Filtrar</button><a href="/closet/">Limpar</a></form>
+{% endif %}
+{% if page == 'home' or page == 'closet' %}
+<div class="grid">{% for item in items %}{% if page == 'closet' or forloop.counter <= 4 %}
+<a href="/closet/{{ item.pk }}/"><img loading="lazy" src="/photo/{{ item.pk }}/" alt="{{ item.name }}"><small>{{ item.category }} · {{ item.color }}</small><h3>{{ item.name }}</h3></a>
+{% endif %}{% empty %}<p>Nenhuma peça encontrada.</p>{% endfor %}</div>
+{% endif %}
+{% if page == 'looks' %}
+<h1>Looks</h1><a class="btn" href="/looks/new/">＋ Montar look</a>
+{% include "ideas.html" %}<h2>Looks salvos</h2>
+<div class="grid">{% for look in looks %}<article><a href="/looks/{{ look.pk }}/"><div class="parts">{% for item in look.parts %}<img src="/photo/{{ item.pk }}/" alt="{{ item.name }}">{% endfor %}</div><h3>{{ look.name }} {% if look.favorite %}♡{% endif %}</h3></a><a href="/trips/">Planejar viagem →</a></article>{% empty %}<p>Combine as peças do seu armário.</p>{% endfor %}</div>
+{% endif %}
+{% if page == 'home' %}<h2>Agenda</h2>{% for e in upcoming|slice:":4" %}<p>{{ e.day|date:'d/m' }} · {{ e.occasion }} · {{ e.look }}</p>{% empty %}Sem eventos agendados.{% endfor %}<h2>Próximas viagens</h2>
+{% elif page == 'trips' %}<h1>Viagens</h1><a class="btn" href="/trips/new/">＋ Nova viagem</a>{% endif %}
+{% if page == 'trips' or page == 'home' %}
+{% for trip in trips %}<a class="line" href="/trip/{{ trip.pk }}/">{{ trip }} · {{ trip.start|date:'d/m/Y'|default:'A definir' }} →</a>{% empty %}<a class="line" href="/trips/new/">Planejar a primeira viagem →</a>{% endfor %}
+{% endif %}
+{% if page == 'wish' %}<h1>Desejos</h1><a class="btn" href="/wish/new/">＋ Novo desejo</a>{% elif page == 'home' %}<h2>Compras prioritárias</h2>{% endif %}
+{% for w in wishes %}{% if page == 'wish' or page == 'home' and w.priority %}
+<div class="line"><a href="/wish/{{ w.pk }}/">{{ w }} {% if w.priority %}★{% endif %}</a> · <a href="/buy/{{ w.pk }}/">Adquiri →</a></div>{% endif %}{% endfor %}
+{% if page == 'home' %}<p><a href="/wish/">Ver desejos →</a></p><hr><a href="/export/" download>Exportar referências em JSON (sem fotos)</a><p>Revise os dados antes de compartilhar com uma IA.</p>{% endif %}
+{% endblock %}
